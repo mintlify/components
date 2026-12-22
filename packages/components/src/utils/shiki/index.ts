@@ -15,6 +15,7 @@ import type {
   HighlighterGeneric,
 } from "shiki/types";
 import { MAX_PREVIEW_BYTES } from "@/constants";
+import { trimBlankLines } from "@/utils/dedent";
 import type { CodeStyling } from "@/utils/shiki/code-styling";
 import { codeStylingToThemeOrThemes } from "@/utils/shiki/get-code-styling";
 import { getShikiLanguageFromPreset } from "@/utils/shiki/snippet-presets";
@@ -247,7 +248,7 @@ function getShikiHighlightedHtml(
         !!props.opts?.focusedLines?.length
           ? "codeToHast"
           : "codeToHtml";
-      const code = props.codeString.trim();
+      const code = trimBlankLines(props.codeString);
       const themeOrThemes = codeStylingToThemeOrThemes(props.codeBlockTheme);
 
       html = highlighter[serializer](code, {

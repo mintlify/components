@@ -5,6 +5,7 @@ import {
   type CopyToClipboardResult,
   copyToClipboard,
 } from "@/utils/copy-to-clipboard";
+import { trimBlankLines } from "@/utils/dedent";
 import type { CodeBlockTheme } from "@/utils/shiki/code-styling";
 
 const DEFAULT_COPY_BUTTON_ARIA_LABEL = "Copy the contents from the code block";
@@ -33,7 +34,7 @@ const CopyToClipboardButton = ({
   tooltipCopiedText = DEFAULT_TOOLTIP_COPIED_TEXT,
   ...buttonProps
 }: CopyToClipboardButtonProps & ComponentPropsWithoutRef<"button">) => {
-  const trimmedTextToCopy = textToCopy.trim();
+  const trimmedTextToCopy = trimBlankLines(textToCopy);
   const [isCopiedActive, setIsCopiedActive] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
 
