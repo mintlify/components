@@ -10,8 +10,10 @@
 // In a template literal the first line sits flush against the opening backtick
 // while every continuation line carries the JSX indentation. We therefore
 // compute the shared indent from the continuation lines only (ignoring blank
-// lines) and strip it from them, leaving the first line as-is. Leading and
-// trailing blank lines are trimmed.
+// lines) and strip it from them, leaving the first line as-is. If the first line
+// is itself indented, it was authored with that indent, so it counts towards the
+// shared indent and is stripped with the rest. Leading and trailing blank lines
+// are trimmed.
 //
 // This is a no-op for correctly-formatted code, which always has at least one
 // continuation line back at the base column (a closing brace, a top-level
@@ -105,25 +107,32 @@
 //   ),
 // };
 const LEADING_SPACES_REGEX = /^[ ]*/;
+const LEADING_BLANK_LINES_REGEX = /^(?:[^\S\n]*\n)+/;
+
+// Unlike String.prototype.trim(), keeps the indentation of the first line.
+export function trimBlankLines(code: string): string {
+  return code.trimEnd().replace(LEADING_BLANK_LINES_REGEX, "");
+}
 
 export function dedent(code: string): string {
   const lines = code.split("\n");
   if (lines.length <= 1) {
-    return code;
+    return code.trim();
   }
 
-  const continuationIndents = lines
-    .slice(1)
+  const isFirstLineIndented = lines[0].startsWith(" ");
+  const indents = lines
+    .slice(isFirstLineIndented ? 0 : 1)
     .filter((line) => line.trim() !== "")
     .map((line) => line.match(LEADING_SPACES_REGEX)?.[0].length ?? 0);
 
-  const minIndent = continuationIndents.length
-    ? Math.min(...continuationIndents)
-    : 0;
+  const minIndent = indents.length ? Math.min(...indents) : 0;
 
   const dedented =
     minIndent > 0
-      ? lines.map((line, i) => (i === 0 ? line : line.slice(minIndent)))
+      ? lines.map((line, i) =>
+          i === 0 && !isFirstLineIndented ? line : line.slice(minIndent)
+        )
       : lines.slice();
 
   while (dedented.length && dedented[0].trim() === "") {

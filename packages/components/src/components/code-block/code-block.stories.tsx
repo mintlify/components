@@ -464,3 +464,19 @@ export const WithCustomClassName: Story = {
     </CodeBlock>
   ),
 };
+
+export const IndentedFirstLine: Story = {
+  render: () => (
+    <CodeBlock filename="config.yaml" language="yaml">
+      {"  server:\n    port: 3000\n    host: localhost"}
+    </CodeBlock>
+  ),
+};
+
+export const DeeperFirstLine: Story = {
+  render: () => (
+    <CodeBlock filename="example.js" language="js">
+      {"    return total;\n  }\n}"}
+    </CodeBlock>
+  ),
+};

@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { dedent } from "@/utils/dedent";
 import type { CodeBlockTheme, CodeStyling } from "@/utils/shiki/code-styling";
 import { BaseCodeBlock } from "../code-block/base-code-block";
 import {
@@ -129,7 +130,7 @@ const CodeGroupSelect = ({
           >
             <CopyToClipboardButton
               codeBlockTheme={codeBlockTheme}
-              textToCopy={snippet?.code ?? ""}
+              textToCopy={dedent(snippet?.code ?? "")}
               {...copyButtonProps}
             />
             {askAiButton && askAiButton}

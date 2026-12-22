@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Code blocks no longer lose the first line's indentation when it is deeper than the lines below it, or flatten code nested under an indented first line
+
 ## [1.1.1] - 2026-10-22
 
 ### Added
